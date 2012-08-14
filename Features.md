@@ -1,6 +1,6 @@
 # Descriptions of Mongoose Features
 
-Below you will find a description of several of the features included in the Mongoose web server.  Along with the description, most also contain a simple usage of the feature being described.<br/>
+Below you will find a description of several of the features included in the Mongoose web server.  Along with the description, most also contain a simple usage of the feature being described.
 
 ## Table of Contents
 
@@ -29,7 +29,7 @@ The second directive supported, "*_exec_*", is used to execute a program, script
 <!--#exec "ls -l" -->
 ```
 
-For more information on Server Side Includes, take a look at the Wikipedia entry: [http://en.wikipedia.org/wiki/Server_Side_Includes Server Side Includes - Wikipedia]
+For more information on Server Side Includes, take a look at the Wikipedia entry: [Server Side Includes - Wikipedia](http://en.wikipedia.org/wiki/Server_Side_Includes)
 
 ----
 
@@ -51,7 +51,7 @@ The ACL can also be set in the web server config file.  Using the example above,
 l	-0.0.0.0/0,+192.168.0.0/16
 ```
 
-To learn more about subnet masks, see the [http://en.wikipedia.org/wiki/Subnetwork Wikipedia page on Subnetwork ], or [http://wiki.xtronics.com/index.php/IP_Subnet_Masks IP Subnet Masks by Transtronics].
+To learn more about subnet masks, see the [Wikipedia page on Subnetwork](http://en.wikipedia.org/wiki/Subnetwork), or [IP Subnet Masks by Transtronics](http://wiki.xtronics.com/index.php/IP_Subnet_Masks).
 
 ----
 
