@@ -8,7 +8,7 @@ This page is designed to be a collection of useful and informative resources abo
 
 ### Creating secure web based user interfaces for Embedded Devices
 
-By: Arnout Vandecappelle ([http://www.mind.be/ Essensium/Mind])
+By: Arnout Vandecappelle ([Essensium/Mind](http://www.mind.be/))
 
 Presented at FOSDEM 2011 on February 6th 2011 in Brussels, Belgium
 
@@ -18,4 +18,4 @@ A web interface is the easiest way to add something GUI-ish to an embedded syste
 
 #### Links
 
-[http://mind.be/content/110206_Web-ui.pdf PDF Format]  [http://mind.be/content/110206_Web-ui.odp ODP Format]
+[PDF Format](http://mind.be/content/110206_Web-ui.pdf)  [ODP Format](http://mind.be/content/110206_Web-ui.odp)
