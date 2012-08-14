@@ -15,7 +15,7 @@ Note : You dont need root access to run mongoose on Android.
   * Make a new file in the jni folder named "Android.mk". This is the make file for ndk-build.
 
 *Android.mk*
-{{{
+```
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
@@ -23,7 +23,7 @@ LOCAL_MODULE    := mongoose
 LOCAL_SRC_FILES := main.c mongoose.c
 
 include $(BUILD_EXECUTABLE)
-}}}
+```
 
   * Run `./ndk-build -C /path/to/mongoose/'
 
