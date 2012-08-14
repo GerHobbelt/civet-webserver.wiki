@@ -20,8 +20,8 @@ I will fully explain the application architecture and an implementation of simpl
 If web application does not require users to authenticate, the architecture may look like this:  http://docs.google.com/drawings/pub?id=1Ougc6ppxd-0dMhJkIgV0Iws2JwUVtZktL_qHWZtlZeM&w=720&h=540&dummy=x.png
 
 Event flow looks like this:
-   # Browser loads HTML and Javascript files from the frontend
-   # Javascript code when loaded starts to talk AJAX to the backend, constructing dynamic content
+   * Browser loads HTML and Javascript files from the frontend
+   * Javascript code when loaded starts to talk AJAX to the backend, constructing dynamic content
 
 In this case, frontend and backend could be physically separated. For example, frontend can be at http://frontend.some-site.com in Sweden, and backend could be at http://backend.some-other-site.com in Ireland (in such case, JSONP AJAX calls should be implemented cause XMLHttp does not allow cross-domain calls).
 
@@ -32,17 +32,17 @@ If authentication is required, things become more complicated. Users should not 
 http://docs.google.com/drawings/pub?id=1r9Qia49ND54SHaCa7xmRkNJAXQUu3YZRYR8IklpQDHQ&w=720&h=540&dummy=pic.png
 
 Usual solution is using authentication cookies:
-    # Browser requests http://frontend/index.html
-    # Web server checks whether certain cookie is set
-    # If cookie is set, request is served
-    # If cookie is not set, redirection is sent back to http://login
-    # Web page on http://login asks for username and pass
-    # User submits username and pass
-    # Login server checks them, sets the authentication cookie and redirects back to http://frontend/index.html
-    # Browser re-requests index.html - going back to step 2, but the cookie is set now
-    # All subsequent queries to http://frontend will have authentication cookie set and will be served
-    # When static content is loaded, Javascript code starts to make AJAX requests to the backend
-    # The backend does the same authentication checks
+    * Browser requests http://frontend/index.html
+    * Web server checks whether certain cookie is set
+    * If cookie is set, request is served
+    * If cookie is not set, redirection is sent back to http://login
+    * Web page on http://login asks for username and pass
+    * User submits username and pass
+    * Login server checks them, sets the authentication cookie and redirects back to http://frontend/index.html
+    * Browser re-requests index.html - going back to step 2, but the cookie is set now
+    * All subsequent queries to http://frontend will have authentication cookie set and will be served
+    * When static content is loaded, Javascript code starts to make AJAX requests to the backend
+    * The backend does the same authentication checks
 
 In this scenario, frontend must be configurable to make a redirect based on cookie. Modern web servers are able to do that, for example Apache with mod_rewrite functionality. So, all three components can be separated: frontend can live in New Zealand, login service provided by a third party company in Switzerland, and backend can be in Austria. 
 
