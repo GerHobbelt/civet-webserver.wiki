@@ -1,1 +1,1 @@
-Welcome to the mongoose-vanilla wiki!
+Welcome to the mongoose wiki!
