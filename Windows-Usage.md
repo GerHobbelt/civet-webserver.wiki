@@ -1,68 +1,69 @@
-#summary Windows installation, and typical usage on Windows platform
-#labels Featured,Phase-Deploy
+# Windows installation, and typical usage on Windows platform
 
-= Installing and configuring Mongoose on Windows =
+## Installing and configuring Mongoose on Windows 
+
 Sections: <wiki:toc max_depth== >
 
 *Note: Please put your comments in the proper Wiki. Problems must
 be posted at [http://code.google.com/p/mongoose/issues/list Bugs],
 comments involving Linux, etc., should go in the proper Wiki.*
 
-== Important instructions for installing version 2.9 as a Windows Service ==
+### Important instructions for installing version 2.9 as a Windows Service
 
-{{{
-WARNING!
+> WARNING!
+> 
+> Installing and uninstalling mongoose may destroy important  files,
+> even if they have nothing directly to  do  with  mongoose.  Follow
+> these instructions carefully to avoid data loss.
+> 
+> Assume that "root" is your server root directory, containing files
+> such as CGI interpreters, their configuration files, any files  to
+> be served by mongoose in the root  directory  "/",  documentation,
+> log files, etc. Your actual file  layout  may  be  different  from
+> this, but let's  just  assume  this  layout  for  simplicity.  The
+> important point here is that we don't want to lose  any  of  these
+> files.
+> 
+> When installing a new version of mongoose, it is a  good  idea  to
+> uninstall the previous version, especially if it was running as  a
+> Windows Service. When doing this, be sure to  save  any  important
+> files, such as the mongoose configuration file.
+> 
+> To install mongoose:
+> 
+> 1. Create an empty root\mongoose folder. NEVER keep any useful
+> 	files in folder "mongoose" other than as instructed here.
+> 2. Copy mongoose-2.9.install.exe into "mongoose".
+> 3. Run mongoose-2.9.install.exe to install mongoose into that
+> 	folder. Be very careful not to install mongoose into "root",
+> 	only "mongoose".
+> 4. After installation, copy your real mongoose.conf from "root"
+> 	into "mongoose", overwriting the sample mongoose.conf file
+> 	that was part of the installation.
+> 5. Restart service "mongoose-2.9". You can do that with system
+> 	program 'services.msc' or just a 'restart.cmd' file
+> 	containing these lines:
+> 
+>   ```
+>   @echo off
+>   Net stop "Mongoose 2.9"
+>   Net start "Mongoose 2.9"
+>   ```
+> 
+> 6. If your mongoose.conf file is correct, mongoose is now
+> 	running and ready to serve Web requests. Caution: mongoose
+> 	does not detect most errors in mongoose.conf (it may exit
+> 	silently), so some experimentation may be necessary.
+> 
+> 
+> To uninstall mongoose:
+> 
+> 1. Copy mongoose.conf and anything else important back to "root" folder.
+> 2. Run root\mongoose\uninstall.exe.
+> 3. Note: the entire mongoose subfolder will be deleted!
+> 
 
-Installing and uninstalling mongoose may destroy important  files,
-even if they have nothing directly to  do  with  mongoose.  Follow
-these instructions carefully to avoid data loss.
-
-Assume that "root" is your server root directory, containing files
-such as CGI interpreters, their configuration files, any files  to
-be served by mongoose in the root  directory  "/",  documentation,
-log files, etc. Your actual file  layout  may  be  different  from
-this, but let's  just  assume  this  layout  for  simplicity.  The
-important point here is that we don't want to lose  any  of  these
-files.
-
-When installing a new version of mongoose, it is a  good  idea  to
-uninstall the previous version, especially if it was running as  a
-Windows Service. When doing this, be sure to  save  any  important
-files, such as the mongoose configuration file.
-
-To install mongoose:
-
-1. Create an empty root\mongoose folder. NEVER keep any useful
-	files in folder "mongoose" other than as instructed here.
-2. Copy mongoose-2.9.install.exe into "mongoose".
-3. Run mongoose-2.9.install.exe to install mongoose into that
-	folder. Be very careful not to install mongoose into "root",
-	only "mongoose".
-4. After installation, copy your real mongoose.conf from "root"
-	into "mongoose", overwriting the sample mongoose.conf file
-	that was part of the installation.
-5. Restart service "mongoose-2.9". You can do that with system
-	program 'services.msc' or just a 'restart.cmd' file
-	containing these lines:
-
-@echo off
-Net stop "Mongoose 2.9"
-Net start "Mongoose 2.9"
-
-6. If your mongoose.conf file is correct, mongoose is now
-	running and ready to serve Web requests. Caution: mongoose
-	does not detect most errors in mongoose.conf (it may exit
-	silently), so some experimentation may be necessary.
-
-
-To uninstall mongoose:
-
-1. Copy mongoose.conf and anything else important back to "root" folder.
-2. Run root\mongoose\uninstall.exe.
-3. Note: the entire mongoose subfolder will be deleted!
-}}}
-
-== Installing and configuring Mongoose on Windows in general ==
+### Installing and configuring Mongoose on Windows in general 
 
 To install Mongoose on Windows, download and run the Mongoose [http://code.google.com/p/mongoose/downloads/list installer]. By default, the installer tries to setup Mongoose as [http://en.wikipedia.org/wiki/Windows_service Windows service] to start automatically when Windows starts. Administrator privileges are required for that. Alternatively, this can be disabled by unchecking appropriate checkbox on the installer's first page. In this case, Mongoose can be started as Windows console application.
 
@@ -78,24 +79,26 @@ Any time you change the configuration by changing option values, saving and clos
 
 If you have Windows firewall running, it may block web connections to your machine. This means that while you can access your web pages from the machine that runs Mongoose, you may not access them from other computers. To allow web connections to the machine, go to the control panel, windows firewall, add exception, add port, TCP port 80 and TCP port 443.
 
-== Advanced usage ==
+## Advanced usage
+
    * Installing Mongoose is not necessary for make it work. `mongoose.exe` is self-sufficient executable file. Installation procedure does not copy any DLLs or write into registry; it merely unpacks files into a directory and registers a Windows service. If you wish to share some files really quickly, just copy `mongoose.exe` into the directory you wish to share, and double-click it. This will run Mongoose in console mode, on port 8080. Point your browser to http://your_machine:8080 to see shared files. 
    * Setting *cgi_interp* option is not the only way of running CGI scripts. You can leave this option unset. In this case, the first line of your CGI script must be `#!c:\full\path\to\cgi_interpreter`. This allows to run CGI scripts with different CGI interpreters, for example, Perl, PHP, at the same time.
    * It is possible to restrict access to the web server to certain machines only. To do that, set *acl* option this way: `acl -0.0.0.0/0,+machine1,+machine2`, where `machine1`, `machine2` are IP addresses of the machines allowed to connect.
    * It is possible to protect certain folders with password. To do that, you have to create passwords file in that folder. Start command prompt, run following commands:
-{{{
+```
 c:\mongoose-2.1\mongoose.exe -A c:\folder\to\protect\.htpasswd mydomain.com user1 password1
 c:\mongoose-2.1\mongoose.exe -A c:\folder\to\protect\.htpasswd mydomain.com user2 password2
 ...
-}}}
+```
    * Sometimes it is needed to protect all folders with same passwords file, so for any request authentication will be required. This is done by creating a single passwords file, and setting *auth_gpass* option. Run "Edit config", set "auth_gpass C:\global_passwords.txt", save and exit. Stop and start Mongoose service. Start command prompt, run following commands:
-{{{
+```
 c:\mongoose-2.1\mongoose.exe -A C:\global_passwords.txt mydomain.com user1 password1
 c:\mongoose-2.1\mongoose.exe -A C:\global_passwords.txt mydomain.com user2 password2
 ...
-}}}
+```
 
-==How To Set Up PHP==
+## How To Set Up PHP
+
 One of the great things about the Mongoose server is that it is
 easy to set up the server-side language *PHP* for use either
 locally (at IP address `127.0.0.1`, which is usually named
@@ -123,7 +126,7 @@ be needed for Linux):
 
  * Create the text file `php.ini` from the default php.ini distributed with the PHP Windows binaries. Consider making the following changes:
 
-{{{
+```
 short_open_tag = On (to use "<? ?>" instead of "<?php ?>")
 max_execution_time = 15
 max_input_time = 10
@@ -137,28 +140,25 @@ extension_dir = "C:\root" (change to your root path)
 ;extension=php_sqlite3.dll (put extension DLLs in your root)
 ;extension=php_mysql.dll
 date.timezone=US/Eastern (Change to your time zone)
-   (You can find a list of time zone names in the following PHP program:
-  http://bluequartz.org/svn/5100R/tags/raq550_OSS_1_0/ui/palette/libPhp/uifc/TimeZone.php)
-}}}
+```
+> You can find a list of time zone names in the following PHP program:
+> (http://bluequartz.org/svn/5100R/tags/raq550_OSS_1_0/ui/palette/libPhp/uifc/TimeZone.php)
 
  * Create the text file `mongoose.conf` containing your desired server settings. For PHP, be sure to include:
-
-{{{
-(Warning--2.8 syntax)
-cgi_interp      php-cgi.exe
-cgi_ext         php
-}}}
+   > (Warning--2.8 syntax)
+   ```
+   cgi_interp      php-cgi.exe
+   cgi_ext         php
+   ```
 
  * For testing and debugging, create the text file `info.php` containing:
-
-{{{
-<?php
-phpinfo();
-?>
-
-(Note that the function call "phpinfo()" generates all the needed
-HTML for the information page it generates, so nothing else should
-go in "info.php".)
-}}}
+   ```
+   <?php
+   phpinfo();
+   ?>
+   ```
+   > (Note that the function call "phpinfo()" generates all the needed
+   > HTML for the information page it generates, so nothing else should
+   > go in "info.php".)
 
  * Don't forget to create a default file such as `index.html` or `index.php`, an error handling file such as `error.php`, and a home icon file `favicon.ico` for your server.
