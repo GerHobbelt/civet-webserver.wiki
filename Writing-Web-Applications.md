@@ -17,7 +17,7 @@ I will fully explain the application architecture and an implementation of simpl
 
 ### Web app with no authentication 
 
-If web application does not require users to authenticate, the architecture may look like this:  ![diagram](wiki/architecture-1.png)
+If web application does not require users to authenticate, the architecture may look like this:  [[wiki/architecture-1.png|diagram]]
 
 Event flow looks like this:
    * Browser loads HTML and Javascript files from the frontend
