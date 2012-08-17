@@ -5,7 +5,7 @@
 ## Introduction 
 
 Generally, there are three ways of writing web apps:
-   * Generating HTML pages on the server side: write static HTML and implant a logic directly in the HTML markup.  Technologies like PHP or ASP are doing that. For example, PHP web page is an HTML with <?php > elements embedded inside. When a web page is requested, web server replaces the content of <?php> with the result of execution of that content by the PHP interpreter.
+   * Generating HTML pages on the server side: write static HTML and implant a logic directly in the HTML markup.  Technologies like PHP or ASP are doing that. For example, PHP web page is an HTML with `<?php >` elements embedded inside. When a web page is requested, web server replaces the content of `<?php>` with the result of execution of that content by the PHP interpreter.
    * Generating HTML pages on the server side entirely programmatically. CGI programs and embedded web servers doing that.
    * Generating HTML pages on the client side dynamically by Javascript and using Ajax to get data from the server.
 
