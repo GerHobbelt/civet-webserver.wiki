@@ -2,8 +2,6 @@
 
 ## Installing and configuring Mongoose on Windows 
 
-Sections: <wiki:toc max_depth== >
-
 *Note: Please put your comments in the proper Wiki. Problems must
 be posted at [github](https://github.com/GerHobbelt/mongoose/issues),
 comments involving Linux, etc., should go in the proper Wiki.*
@@ -65,7 +63,7 @@ comments involving Linux, etc., should go in the proper Wiki.*
 
 ### Installing and configuring Mongoose on Windows in general 
 
-To install Mongoose on Windows, download and run the Mongoose [http://code.google.com/p/mongoose/downloads/list installer]. By default, the installer tries to setup Mongoose as [http://en.wikipedia.org/wiki/Windows_service Windows service] to start automatically when Windows starts. Administrator privileges are required for that. Alternatively, this can be disabled by unchecking appropriate checkbox on the installer's first page. In this case, Mongoose can be started as Windows console application.
+To install Mongoose on Windows, download and run the Mongoose (http://code.google.com/p/mongoose/downloads/list installer). By default, the installer tries to setup Mongoose as (http://en.wikipedia.org/wiki/Windows_service Windows service) to start automatically when Windows starts. Administrator privileges are required for that. Alternatively, this can be disabled by unchecking appropriate checkbox on the installer's first page. In this case, Mongoose can be started as Windows console application.
 
 After Mongoose is installed, you can start your browser and type in the address http://127.0.0.1 . This is the address of your own machine. You must see the content of disk C:.
 
