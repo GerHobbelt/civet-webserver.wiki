@@ -17,7 +17,7 @@ I will fully explain the application architecture and an implementation of simpl
 
 ### Web app with no authentication 
 
-If web application does not require users to authenticate, the architecture may look like this:  ![diagram](http://docs.google.com/drawings/pub?id=1Ougc6ppxd-0dMhJkIgV0Iws2JwUVtZktL_qHWZtlZeM&w=720&h=540&dummy=x.png)
+If web application does not require users to authenticate, the architecture may look like this:  ![diagram](wiki/architecture-1.png)
 
 Event flow looks like this:
    * Browser loads HTML and Javascript files from the frontend
@@ -29,7 +29,7 @@ In this case, frontend and backend could be physically separated. For example, f
 
 If authentication is required, things become more complicated. Users should not be allowed to get static content unless they are authenticated. Simplistic frontend would not work, because it will always give back requested files if user knows the URL. Therefore, frontend must be able to check whether user is authenticated. If user is authenticated, then frontend gives back whatever is requested. If not, then it asks user to authenticate by redirecting to the login server. 
 
-![diagram](http://docs.google.com/drawings/pub?id=1r9Qia49ND54SHaCa7xmRkNJAXQUu3YZRYR8IklpQDHQ&w=720&h=540&dummy=pic.png)
+![diagram](wiki/architecture-with-auth.png)
 
 Usual solution is using authentication cookies:
     * Browser requests http://frontend/index.html
@@ -50,7 +50,7 @@ In this scenario, frontend must be configurable to make a redirect based on cook
 
 For the sake of simplicity, in my example I combine all three servers -- frontend, backend and login -- into one, Mongoose based. To make clear logical distinction between the components, static content will live at URLs that start with `/static/` prefix, backend requests will have `/ajax/` prefix, and authentication requests will start with `/auth` prefix. And here's the diagram:
 
-![diagram](http://docs.google.com/drawings/pub?id=1nDBp_V5U953yZzOHLvMwcnXSYIbUQJrnS80dqbHn4Po&w=720&h=560&pic=x.png)
+![diagram](wiki/architecture-ajax-1.png)
 
 ## Our example: chat server 
 
