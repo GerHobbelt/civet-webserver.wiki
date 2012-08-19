@@ -67,6 +67,8 @@ comments involving Linux, etc., should go in the proper Wiki.*
 
 To install Mongoose on Windows, download and run the Mongoose [http://code.google.com/p/mongoose/downloads/list installer]. By default, the installer tries to setup Mongoose as [http://en.wikipedia.org/wiki/Windows_service Windows service] to start automatically when Windows starts. Administrator privileges are required for that. Alternatively, this can be disabled by unchecking appropriate checkbox on the installer's first page. In this case, Mongoose can be started as Windows console application.
 
+To install Mongoose as a service: After running the Mongoose download for the first time, there will be an icon created on the systray. Right click this icon an select "Install service".
+
 After Mongoose is installed, you can start your browser and type in the address http://127.0.0.1 . This is the address of your own machine. You must see the content of disk C:.
 
 An installer creates shortcuts in the Start menu, most important ones are "Edit config",  "Start service" and "Stop service". These are needed when you want to change the default configuration. "Edit config" starts up an editor, where you can tweak any option. Most important options are:
