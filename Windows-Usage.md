@@ -2,10 +2,8 @@
 
 ## Installing and configuring Mongoose on Windows 
 
-Sections: <wiki:toc max_depth== >
-
 *Note: Please put your comments in the proper Wiki. Problems must
-be posted at [http://code.google.com/p/mongoose/issues/list Bugs],
+be posted at [github](https://github.com/GerHobbelt/mongoose/issues),
 comments involving Linux, etc., should go in the proper Wiki.*
 
 ### Important instructions for installing version 2.9 as a Windows Service
@@ -65,7 +63,7 @@ comments involving Linux, etc., should go in the proper Wiki.*
 
 ### Installing and configuring Mongoose on Windows in general 
 
-To install Mongoose on Windows, download and run the Mongoose [http://code.google.com/p/mongoose/downloads/list installer]. By default, the installer tries to setup Mongoose as [http://en.wikipedia.org/wiki/Windows_service Windows service] to start automatically when Windows starts. Administrator privileges are required for that. Alternatively, this can be disabled by unchecking appropriate checkbox on the installer's first page. In this case, Mongoose can be started as Windows console application.
+To install Mongoose on Windows, download and run the Mongoose [installer](http://code.google.com/p/mongoose/downloads/list). By default, the installer tries to setup Mongoose as [Windows service](http://en.wikipedia.org/wiki/Windows_service) to start automatically when Windows starts. Administrator privileges are required for that. Alternatively, this can be disabled by unchecking appropriate checkbox on the installer's first page. In this case, Mongoose can be started as Windows console application.
 
 To install Mongoose as a service: After running the Mongoose download for the first time, there will be an icon created on the systray. Right click this icon an select "Install service".
 
@@ -73,9 +71,9 @@ After Mongoose is installed, you can start your browser and type in the address 
 
 An installer creates shortcuts in the Start menu, most important ones are "Edit config",  "Start service" and "Stop service". These are needed when you want to change the default configuration. "Edit config" starts up an editor, where you can tweak any option. Most important options are:
    *  *root* - where your HTML files live. By default, it is set to "C:\", change it to the directory you want.
-   *  *cgi_interp* - this must be a full path to the CGI interpreter program. If you use Perl for your CGI files, or PHP, or anything else - please put the full path to `perl.exe`, or `php-cgi.exe`, or whatever you are using as CGI interpreter. <font color=" red">*PHP NOTE!*</font> For PHP 5.x and older, the correct CGI interpreter is `php-cgi.exe`, not `php.exe`.
+   *  *cgi_interp* - this must be a full path to the CGI interpreter program. If you use Perl for your CGI files, or PHP, or anything else - please put the full path to `perl.exe`, or `php-cgi.exe`, or whatever you are using as CGI interpreter. <font color="red">*PHP NOTE!*</font> For PHP 5.x and older, the correct CGI interpreter is `php-cgi.exe`, not `php.exe`.
 
-In the configuration file, all blank lines and lines that begin with '#' symbol, are ignored. The rest of the lines must start with valid option name, followed by any number of whitespace characters, followed by an option value. If the configuration option is not set, the default value is used. All valid option names, with their default values, are described in MongooseManual, in the OPTIONS section. 
+In the configuration file, all blank lines and lines that begin with '#' symbol, are ignored. The rest of the lines must start with valid option name, followed by any number of whitespace characters, followed by an option value. If the configuration option is not set, the default value is used. All valid option names, with their default values, are described in [[Mongoose Manual]], in the OPTIONS section. 
 
 Any time you change the configuration by changing option values, saving and closing the config file, Mongoose must be restarted to re-read the changes. This can be done by stopping the service, and starting it again, via the Start menu shortcuts.
 
