@@ -27,9 +27,9 @@ include $(BUILD_EXECUTABLE)
 ```
  * include in windows path system variable the path for the Platform-Tools where ADB.EXE is located.
 
-  * Run `./ndk-build -C /path/to/mongoose/build'  because the makefile is located there.
+  * Run `./ndk-build -C /path/to/mongoose/build`  because the makefile is located there.
 
-This should generate mongoose/lib/armeabi/mongoose
+This should generate /mongoose/build/libs/armeabi/mongoose
 
   * Using the adb tool, push the generated mongoose binary to /data/local folder on device. 
   * From adb shell, navigate to /data/local and execute ./mongoose. 
