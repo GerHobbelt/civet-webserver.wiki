@@ -33,11 +33,11 @@ This should generate mongoose/lib/armeabi/mongoose
 
   * Using the adb tool, push the generated mongoose binary to /data/local folder on device. 
   * From adb shell, navigate to /data/local and execute ./mongoose. 
-  * use the adb command as follow:
-       I consider the android-sdk was installed in the root of C:\  and the path is included in Windows path system variable
-                       adb push /path/to/mongoose/build/libs/armeabi/mongoose /data/local/mongoose
-                       adb chmod 751 /data/local/mongoose
-                       adb shell ./data/local/mongoose
+  * use the adb commands as follow:
+       I consider the android-sdk was installed in the root of C:\  and the path is included in Windows path system variable:
+                       `adb push /path/to/mongoose/build/libs/armeabi/mongoose /data/local/mongoose`
+                       `adb chmod 751 /data/local/mongoose`
+                       `adb shell ./data/local/mongoose`
 
 If all things will be OK you will receive the message inform Mongoose Webserver started on port 8080
 
