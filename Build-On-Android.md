@@ -13,6 +13,7 @@ Note : You dont need root access to run mongoose on Android.
   * Make a folder (e.g. mongoose) and inside that make a folder named "jni".
   * Add mongoose.h, mongoose.c and main.c from the source to the jni folder.
   * Make a new file in the jni folder named "Android.mk". This is the make file for ndk-build.
+  * If you use notepad++ to create the file Android.mk don't forget to save the file with the CMake format     file, or ndk-build will not compile mongoose.
 
 *Android.mk*
 ```
@@ -24,13 +25,21 @@ LOCAL_SRC_FILES := main.c mongoose.c
 
 include $(BUILD_EXECUTABLE)
 ```
+ * include in windows path system variable the path for the Platform-Tools where ADB.EXE is located.
 
-  * Run `./ndk-build -C /path/to/mongoose/'
+  * Run `./ndk-build -C /path/to/mongoose/build'  because the makefile is located there.
 
 This should generate mongoose/lib/armeabi/mongoose
 
   * Using the adb tool, push the generated mongoose binary to /data/local folder on device. 
   * From adb shell, navigate to /data/local and execute ./mongoose. 
+  * use the adb command as follow:
+       I consider the android-sdk was installed in the root of C:\  and the path is included in Windows path system variable
+                       adb push /path/to/mongoose/build/libs/armeabi/mongoose /data/local/mongoose
+                       adb chmod 751 /data/local/mongoose
+                       adb shell ./data/local/mongoose
+
+If all things will be OK you will receive the message inform Mongoose Webserver started on port 8080
 
 To test if the server is running fine, visit your web-browser and navigate to 127.0.0.1:8080 You should see the Index of / page.
 
